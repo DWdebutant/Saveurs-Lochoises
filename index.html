@@ -1,0 +1,2267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saveurs Lochoises - Magasin de Producteurs Locaux à Loches</title>
+    <meta name="description" content="Saveurs Lochoises - Magasin de producteurs locaux à Loches. Produits frais du terroir : viandes, fromages, fruits & légumes, vins de Touraine. Circuit court dans un rayon de 80 km.">
+    <meta name="keywords" content="producteurs locaux, Loches, circuit court, produits fermiers, viandes locales, fromages artisanaux, fruits légumes, Touraine, 37600">
+    <meta name="author" content="Saveurs Lochoises">
+    <meta property="og:title" content="Saveurs Lochoises - Magasin de Producteurs Locaux à Loches">
+    <meta property="og:description" content="Produits frais du terroir en circuit court. Plus de 30 producteurs partenaires dans un rayon de 80 km.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.saveurs-lochoises.fr">
+    <meta property="og:image" content="https://www.saveurs-lochoises.fr/logo.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="robots" content="index, follow">
+    <meta name="geo.region" content="FR-37">
+    <meta name="geo.placename" content="Loches">
+    <meta name="geo.position" content="47.129;0.998">
+    <meta name="description" content="Magasin de producteurs locaux à Loches. Produits frais du terroir : viandes, fromages, fruits & légumes, vins de Touraine. Circuit court, 80km max.">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #E8B004;
+            --primary-dark: #C99A03;
+            --secondary: #2D2D2D;
+            --accent: #C1272D;
+            --light: #F8F5F0;
+            --white: #FFFFFF;
+            --text: #1A1A1A;
+            --text-light: #666666;
+            --border: rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: var(--white);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            box-shadow: 0 2px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--secondary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+            position: relative;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-dark);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 28px;
+            height: 3px;
+            background: var(--secondary);
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            min-height: 600px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, #F8F5F0 0%, #FFFFFF 100%);
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+            background-image: 
+                repeating-linear-gradient(45deg, transparent, transparent 10px, var(--primary) 10px, var(--primary) 11px),
+                repeating-linear-gradient(-45deg, transparent, transparent 10px, var(--primary) 10px, var(--primary) 11px);
+        }
+
+        .hero-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            opacity: 0.08;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .shape-1 {
+            width: 400px;
+            height: 400px;
+            background: var(--primary);
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            top: -100px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+
+        .shape-2 {
+            width: 300px;
+            height: 300px;
+            background: var(--accent);
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            bottom: -50px;
+            left: -50px;
+            animation-delay: 5s;
+        }
+
+        .shape-3 {
+            width: 200px;
+            height: 200px;
+            background: var(--primary-dark);
+            border-radius: 50%;
+            top: 50%;
+            left: 10%;
+            animation-delay: 10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(20px, -20px) rotate(90deg); }
+            50% { transform: translate(-10px, 10px) rotate(180deg); }
+            75% { transform: translate(10px, 20px) rotate(270deg); }
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 900;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            animation: fadeInUp 1s ease-out 0.4s backwards;
+        }
+
+        .hero h1 .highlight {
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-description {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease-out 0.6s backwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            animation: fadeInUp 1s ease-out 0.8s backwards;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-family: 'Outfit', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--secondary);
+            box-shadow: 0 10px 30px rgba(232, 176, 4, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(232, 176, 4, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator svg {
+            width: 30px;
+            height: 30px;
+            stroke: var(--primary);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translate(-50%, 0); }
+            50% { transform: translate(-50%, 10px); }
+        }
+
+        /* Stats Section */
+        .stats {
+            background: var(--secondary);
+            color: var(--white);
+            padding: 4rem 2rem;
+        }
+
+        .stats-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-subtitle {
+            color: var(--primary);
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .section-description {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--light);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .value-item {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .value-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .value-item h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .value-item p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        /* Products Section */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary);
+            color: var(--secondary);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .product-content {
+            padding: 2rem;
+        }
+
+        .product-category {
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .product-description {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-features {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .feature-tag {
+            background: var(--light);
+            padding: 0.4rem 1rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            color: var(--text);
+        }
+
+        /* History Section */
+        .history {
+            background: var(--light);
+        }
+
+        .history-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+
+        .history-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .history-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .history-image {
+            width: 100%;
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .history-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .history-card:hover .history-image img {
+            transform: scale(1.1);
+        }
+
+        .history-year-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--primary);
+            color: var(--secondary);
+            padding: 0.6rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 20px rgba(232, 176, 4, 0.4);
+            z-index: 2;
+        }
+
+        .history-year-badge.special {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            animation: pulse 2s infinite;
+        }
+
+        .anniversary-overlay {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--accent);
+            color: var(--white);
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 5px 15px rgba(193, 39, 45, 0.4);
+            z-index: 2;
+        }
+
+        .anniversary-text {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .history-text {
+            padding: 2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .history-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .history-text p {
+            color: var(--text-light);
+            line-height: 1.8;
+            font-size: 1rem;
+            flex: 1;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background: var(--white);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            cursor: pointer;
+            aspect-ratio: 1;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-caption {
+            color: var(--white);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .gallery-item:nth-child(1) {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .gallery-item:nth-child(5) {
+            grid-column: span 2;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--light);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .info-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 20px;
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 0.8rem;
+        }
+
+        .info-card p {
+            color: var(--text-light);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .opening-hours {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hours-row:last-child {
+            border-bottom: none;
+        }
+
+        .day {
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        .time {
+            color: var(--text-light);
+        }
+
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            height: 100%;
+            min-height: 500px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary);
+            color: var(--white);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--white);
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: var(--primary);
+            color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .footer-section h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 4rem;
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .history-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: var(--white);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                transition: left 0.3s ease;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .history-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .timeline {
+                padding: 0 1rem;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                grid-template-columns: 80px 1fr !important;
+                gap: 1.5rem;
+            }
+
+            .timeline-year {
+                width: 80px;
+                height: 80px;
+                font-size: 1.5rem;
+            }
+
+            .timeline-item .timeline-content:first-child {
+                order: 2 !important;
+            }
+
+            .timeline-item:nth-child(even) .timeline-content:last-child {
+                display: none;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-item:nth-child(1) {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cookie-banner {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .cookie-buttons {
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .cookie-btn {
+                width: 100%;
+            }
+
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide-in-left {
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide-in-right {
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Loader Animation */
+        .loader-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .loader-wrapper.fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader {
+            width: 80px;
+            height: 80px;
+            position: relative;
+        }
+
+        .loader-circle {
+            width: 100%;
+            height: 100%;
+            border: 8px solid var(--light);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .loader-logo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: var(--secondary);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 20px rgba(232, 176, 4, 0.4);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(232, 176, 4, 0.5);
+        }
+
+        /* Cookie Banner */
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--secondary);
+            color: var(--white);
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.2);
+            z-index: 998;
+            transform: translateY(100%);
+            transition: transform 0.5s ease;
+        }
+
+        .cookie-banner.show {
+            transform: translateY(0);
+        }
+
+        .cookie-text {
+            flex: 1;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .cookie-text a {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        .cookie-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .cookie-btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .cookie-accept {
+            background: var(--primary);
+            color: var(--secondary);
+        }
+
+        .cookie-accept:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .cookie-decline {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .cookie-decline:hover {
+            background: var(--white);
+            color: var(--secondary);
+        }
+
+        /* Reviews Section */
+        .reviews {
+            background: var(--white);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .review-card {
+            background: var(--light);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .review-avatar {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .review-info h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 0.3rem;
+        }
+
+        .review-meta {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .review-stars {
+            display: flex;
+            gap: 0.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .star {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .review-text {
+            color: var(--text);
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        .review-quote {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3rem;
+            color: var(--primary);
+            opacity: 0.2;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Parallax effects */
+        .parallax-section {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .parallax-bg {
+            position: absolute;
+            top: -50px;
+            left: 0;
+            width: 100%;
+            height: calc(100% + 100px);
+            background-size: cover;
+            background-position: center;
+            will-change: transform;
+        }
+
+        /* Legal Mentions */
+        .legal-mentions {
+            background: var(--light);
+            min-height: 100vh;
+            padding: 8rem 2rem 4rem;
+        }
+
+        .legal-content {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .legal-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .legal-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .legal-section p {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 0.8rem;
+        }
+
+        .legal-section strong {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .legal-section ul {
+            margin-left: 2rem;
+            margin-top: 1rem;
+        }
+
+        .legal-section li {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 0.5rem;
+        }
+
+        .legal-section a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .legal-section a:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+
+        .legal-back {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+    </style>
+</head>
+<body>
+    <!-- Loader -->
+    <div class="loader-wrapper" id="loader">
+        <div class="loader">
+            <div class="loader-circle"></div>
+            <div class="loader-logo">🌾</div>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Retour en haut">
+        ↑
+    </button>
+
+    <!-- Cookie Banner -->
+    <div class="cookie-banner" id="cookieBanner">
+        <p class="cookie-text">
+            🍪 Nous utilisons des cookies pour améliorer votre expérience sur notre site. En continuant à naviguer, vous acceptez notre utilisation des cookies.
+        </p>
+        <div class="cookie-buttons">
+            <button class="cookie-btn cookie-accept" id="acceptCookies">Accepter</button>
+            <button class="cookie-btn cookie-decline" id="declineCookies">Refuser</button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">🌾</div>
+                Saveurs Lochoises
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#a-propos">À Propos</a></li>
+                <li><a href="#produits">Nos Produits</a></li>
+                <li><a href="#histoire">Notre Histoire</a></li>
+                <li><a href="#avis">Avis</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="accueil">
+        <div class="hero-background"></div>
+        <div class="hero-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+        <div class="hero-content">
+            <p class="hero-subtitle">Magasin de Producteurs Locaux</p>
+            <h1>Saveurs <span class="highlight">Lochoises</span></h1>
+            <p class="hero-description">
+                Produits frais du terroir en circuit court. Du producteur à votre assiette, dans un rayon de 80 km.
+            </p>
+            <div class="hero-buttons">
+                <a href="#produits" class="btn btn-primary">Découvrir nos produits</a>
+                <a href="#contact" class="btn btn-secondary">Nous trouver</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-number">30+</div>
+                <div class="stat-label">Producteurs Partenaires</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Circuit Court</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">80km</div>
+                <div class="stat-label">Rayon Maximum</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">2014</div>
+                <div class="stat-label">Année de Création</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="a-propos">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="images/image_1.jpeg" alt="Saveurs Lochoises - Magasin">
+                </div>
+                <div class="about-text">
+                    <h3>Produits par nous. Produits pour vous.</h3>
+                    <p>
+                        Saveurs Lochoises est un magasin collectif de producteurs locaux à Loches. Notre concept : rassembler des agriculteurs et artisans passionnés pour vous proposer le meilleur de notre terroir en vente directe.
+                    </p>
+                    <p>
+                        Chaque produit provient d'un producteur situé dans un rayon de 80 kilomètres autour de Loches. Nous privilégions le circuit court, la qualité et les produits de saison.
+                    </p>
+                    <div class="values-grid">
+                        <div class="value-item">
+                            <h4>🌱 Local & Frais</h4>
+                            <p>Tous nos produits viennent de producteurs dans un rayon de 80 km maximum autour de Loches.</p>
+                        </div>
+                        <div class="value-item">
+                            <h4>🤝 Circuit Court</h4>
+                            <p>Vente directe du producteur au consommateur, sans intermédiaire. Traçabilité totale.</p>
+                        </div>
+                        <div class="value-item">
+                            <h4>🏆 Qualité Premium</h4>
+                            <p>Des produits sélectionnés avec soin, respectant les traditions et le savoir-faire local.</p>
+                        </div>
+                        <div class="value-item">
+                            <h4>🌍 Saisonnalité</h4>
+                            <p>Nous suivons le rythme des saisons pour vous proposer des produits au meilleur de leur goût.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="produits">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-subtitle">Notre Sélection</p>
+                <h2 class="section-title">Nos Produits Locaux</h2>
+                <p class="section-description">
+                    Une large gamme de produits frais et de qualité, directement issus de nos producteurs partenaires de la région.
+                </p>
+            </div>
+            <div class="products-grid">
+                <div class="product-card reveal">
+                    <div class="product-image">
+                        <img src="images/image_2.png" alt="Fruits et Légumes">
+                        <span class="product-badge">Frais du jour</span>
+                    </div>
+                    <div class="product-content">
+                        <p class="product-category">Maraîchage</p>
+                        <h3 class="product-title">Fruits & Légumes</h3>
+                        <p class="product-description">
+                            Légumes de saison et fruits de nos maraîchers locaux. Fraîcheur garantie.
+                        </p>
+                        <div class="product-features">
+                            <span class="feature-tag">De saison</span>
+                            <span class="feature-tag">Local</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card reveal">
+                    <div class="product-image">
+                        <img src="images/image_3.jpeg" alt="Viandes">
+                        <span class="product-badge">Élevage local</span>
+                    </div>
+                    <div class="product-content">
+                        <p class="product-category">Boucherie</p>
+                        <h3 class="product-title">Viandes & Volailles</h3>
+                        <p class="product-description">
+                            Bœuf, porc, veau, volailles et canard de nos éleveurs locaux. Traçabilité complète.
+                        </p>
+                        <div class="product-features">
+                            <span class="feature-tag">Élevage local</span>
+                            <span class="feature-tag">Traçabilité</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card reveal">
+                    <div class="product-image">
+                        <img src="images/image_4.png" alt="Fromages">
+                        <span class="product-badge">Artisanal</span>
+                    </div>
+                    <div class="product-content">
+                        <p class="product-category">Fromagerie</p>
+                        <h3 class="product-title">Produits Laitiers</h3>
+                        <p class="product-description">
+                            Fromages de vache et de chèvre, yaourts fermiers. Production artisanale locale.
+                        </p>
+                        <div class="product-features">
+                            <span class="feature-tag">Fermier</span>
+                            <span class="feature-tag">Artisanal</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card reveal">
+                    <div class="product-image">
+                        <img src="images/image_5.png" alt="Charcuterie">
+                        <span class="product-badge">Fait maison</span>
+                    </div>
+                    <div class="product-content">
+                        <p class="product-category">Charcuterie</p>
+                        <h3 class="product-title">Charcuterie & Salaisons</h3>
+                        <p class="product-description">
+                            Charcuteries artisanales et salaisons préparées selon les traditions locales.
+                        </p>
+                        <div class="product-features">
+                            <span class="feature-tag">Artisanal</span>
+                            <span class="feature-tag">Tradition</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card reveal">
+                    <div class="product-image">
+                        <img src="images/image_6.png" alt="Épicerie">
+                        <span class="product-badge">Terroir</span>
+                    </div>
+                    <div class="product-content">
+                        <p class="product-category">Épicerie</p>
+                        <h3 class="product-title">Épicerie Fine</h3>
+                        <p class="product-description">
+                            Miel, confitures, sirops, condiments, huiles locales et produits apicoles.
+                        </p>
+                        <div class="product-features">
+                            <span class="feature-tag">Artisanal</span>
+                            <span class="feature-tag">Naturel</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card reveal">
+                    <div class="product-image">
+                        <img src="images/image_7.jpeg" alt="Boissons">
+                        <span class="product-badge">Vins de Loire</span>
+                    </div>
+                    <div class="product-content">
+                        <p class="product-category">Cave</p>
+                        <h3 class="product-title">Boissons Locales</h3>
+                        <p class="product-description">
+                            Vins de Touraine, jus de fruits, bières artisanales et cidres de la région.
+                        </p>
+                        <div class="product-features">
+                            <span class="feature-tag">Vins de Loire</span>
+                            <span class="feature-tag">Artisanal</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- History Section -->
+    <section class="history" id="histoire">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-subtitle">Notre Parcours</p>
+                <h2 class="section-title">Notre Histoire</h2>
+                <p class="section-description">
+                    Une aventure collective portée par des producteurs passionnés depuis 2014.
+                </p>
+            </div>
+            <div class="history-grid">
+                <div class="history-card reveal">
+                    <div class="history-image">
+                        <img src="images/image_8.png"">
+                        <div class="history-year-badge">2014</div>
+                    </div>
+                    <div class="history-text">
+                        <h3>Les Débuts</h3>
+                        <p>
+                            Saveurs Lochoises ouvre ses portes à Loches. Une poignée de producteurs locaux décident de s'associer pour créer un magasin collectif et vendre leurs produits en circuit court, sans intermédiaire. L'aventure commence avec 5 producteurs passionnés.
+                        </p>
+                    </div>
+                </div>
+
+                
+                    <div class="history-text">
+                        <h3>10 Ans de Saveurs !</h3>
+                        <p>
+                            Saveurs Lochoises célèbre ses 10 ans d'existence ! Le magasin compte désormais plus de 30 producteurs partenaires. Une décennie à soutenir l'agriculture locale et à vous proposer des produits de qualité en circuit court.
+                        </p>
+                    
+                <div class="history-card reveal">
+                    <div class="history-image">
+                        <img src="images/image_1.jpeg" alt="Magasin Saveurs Lochoises">
+                        <div class="history-year-badge special">2024</div>
+                        <div class="anniversary-overlay">
+                            <span class="anniversary-text">🎉 10 ANS</span>
+                        </div>
+                    </div>
+                    <div class="history-text">
+                        <h3>10 Ans de Saveurs !</h3>
+                        <p>
+                            Saveurs Lochoises célèbre ses 10 ans d'existence ! Le magasin compte désormais plus de 30 producteurs partenaires. Une décennie à soutenir l'agriculture locale et à vous proposer des produits de qualité en circuit court.
+                        </p>
+                    </div>
+                </div>
+</div>
+                </div>
+
+                <div class="history-card reveal">
+                    <div class="history-image">
+                        <img src="images/image_10.png">
+                        <div class="history-year-badge">Aujourd'hui</div>
+                    </div>
+                    <div class="history-text">
+                        <h3>Notre Engagement</h3>
+                        <p>
+                            Le magasin emploie plusieurs salariés et travaille avec une trentaine de producteurs dans un rayon de 80 km. Notre promesse : continuer à vous proposer des produits frais et de qualité, en respectant les saisons et le travail de nos producteurs.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews" id="avis">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-subtitle">Témoignages</p>
+                <h2 class="section-title">Ils Parlent de Nous</h2>
+                <p class="section-description">
+                    Découvrez les avis de nos clients sur la qualité de nos produits et notre accueil.
+                </p>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card reveal">
+                    <span class="review-quote">"</span>
+                    <div class="review-header">
+                        <div class="review-avatar">DC</div>
+                        <div class="review-info">
+                            <h4>Domaine des Cyclamens</h4>
+                            <p class="review-meta">Local Guide · Il y a une semaine</p>
+                        </div>
+                    </div>
+                    <div class="review-stars">
+                        <span class="star">⭐</span>
+                        <span class="star">⭐</span>
+                        <span class="star">⭐</span>
+                        <span class="star">⭐</span>
+                        <span class="star">⭐</span>
+                    </div>
+                    <p class="review-text">
+                        Nos producteurs vous proposent bien de belles choses à mettre à table, en gourmandises et pour rapporter nos incontournables chez vous à la fin de votre séjour en Sud Touraine. Un indispensable 😊
+                    </p>
+                </div>
+
+                <div class="review-card reveal">
+                    <span class="review-quote">"</span>
+                    <div class="review-header">
+                        <div class="review-avatar">BP</div>
+                        <div class="review-info">
+                            <h4>Baptiste PICHEREAU</h4>
+                            <p class="review-meta">Local Guide · Il y a un mois</p>
+                        </div>
+                    </div>
+                    <div class="review-stars">
+                        <span class="star">⭐</span>
+                        <span class="star">⭐</span>
+                        <span class="star">⭐</span>
+                        <span class="star">⭐</span>
+                        <span class="star">⭐</span>
+                    </div>
+                    <p class="review-text">
+                        Produits locaux de qualité et surtout savoureux. Accueil bienveillant. Merci à toute l'équipe des Saveurs Lochoises de nous permettre une alimentation saine, loin des standards catastrophiques de la grande distribution!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-subtitle">Nous Trouver</p>
+                <h2 class="section-title">Contact & Horaires</h2>
+                <p class="section-description">
+                    Venez nous rendre visite au magasin ! Nous sommes situés en zone commerciale, juste en face du Super U.
+                </p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="info-card reveal">
+                        <div class="info-icon">📍</div>
+                        <h3>Adresse</h3>
+                        <p>33 Route de Vauzelles<br>37600 Loches<br>France<br><br>🅿️ Parking disponible<br>📍 En face du Super U</p>
+                    </div>
+
+                    <div class="info-card reveal">
+                        <div class="info-icon">📞</div>
+                        <h3>Téléphone</h3>
+                        <p>02 47 94 11 32<br><br>💳 Paiements acceptés :<br>CB, espèces, titres restaurant</p>
+                    </div>
+
+                    <div class="info-card reveal">
+                        <div class="info-icon">🕒</div>
+                        <h3>Horaires d'Ouverture</h3>
+                        <div class="opening-hours">
+                            <div class="hours-row">
+                                <span class="day">Lundi</span>
+                                <span class="time">Fermé</span>
+                            </div>
+                            <div class="hours-row">
+                                <span class="day">Mardi</span>
+                                <span class="time">09:30-13:00, 15:00-19:00</span>
+                            </div>
+                            <div class="hours-row">
+                                <span class="day">Mercredi</span>
+                                <span class="time">09:30-13:00, 15:00-19:00</span>
+                            </div>
+                            <div class="hours-row">
+                                <span class="day">Jeudi</span>
+                                <span class="time">09:30-13:00, 15:00-19:00</span>
+                            </div>
+                            <div class="hours-row">
+                                <span class="day">Vendredi</span>
+                                <span class="time">09:30-19:00</span>
+                            </div>
+                            <div class="hours-row">
+                                <span class="day">Samedi</span>
+                                <span class="time">09:30-18:00</span>
+                            </div>
+                            <div class="hours-row">
+                                <span class="day">Dimanche</span>
+                                <span class="time">Fermé</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="map-container reveal">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2704.9!2d0.998!3d47.129!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47fcd3e0e3a6e3e3%3A0x1!2s33%20Route%20de%20Vauzelles%2C%2037600%20Loches!5e0!3m2!1sfr!2sfr!4v1642000000000" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Legal Mentions Section -->
+    <section class="legal-mentions" id="mentions-legales" style="display: none;">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Mentions Légales</h2>
+            </div>
+            <div class="legal-content">
+                <div class="legal-section">
+                    <h3>1. Informations légales</h3>
+                    <p><strong>Raison sociale :</strong> Saveurs Lochoises</p>
+                    <p><strong>Forme juridique :</strong> Société à Responsabilité Limitée (SARL)</p>
+                    <p><strong>Numéro SIRET :</strong> 80231221500014</p>
+                    <p><strong>Code NAF :</strong> 4729Z (Autres commerces de détail alimentaires en magasin spécialisé)</p>
+                    <p><strong>Date d'immatriculation :</strong> 1er mai 2014</p>
+                    <p><strong>Siège social :</strong> 33 Route de Vauzelles, 37600 Loches, France</p>
+                    <p><strong>Téléphone :</strong> 02 47 94 11 32</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>2. Directeur de publication</h3>
+                    <p>Le directeur de la publication du site est le représentant légal de la société Saveurs Lochoises.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>3. Hébergement</h3>
+                    <p>Le site est hébergé par :</p>
+                    <p><strong>Vercel Inc.</strong><br>
+                    340 S Lemon Ave #4133<br>
+                    Walnut, CA 91789<br>
+                    États-Unis<br>
+                    Site web : <a href="https://vercel.com" target="_blank" rel="noopener">https://vercel.com</a></p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>4. Propriété intellectuelle</h3>
+                    <p>L'ensemble du contenu de ce site (textes, images, logos, vidéos) est la propriété exclusive de Saveurs Lochoises, sauf mention contraire. Toute reproduction, même partielle, est interdite sans autorisation préalable.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>5. Protection des données personnelles (RGPD)</h3>
+                    <p>Conformément au Règlement Général sur la Protection des Données (RGPD) et à la loi Informatique et Libertés, vous disposez d'un droit d'accès, de rectification, de suppression et d'opposition aux données personnelles vous concernant.</p>
+                    <p>Pour exercer ces droits, vous pouvez nous contacter :</p>
+                    <ul>
+                        <li>Par téléphone : 02 47 94 11 32</li>
+                        <li>Par courrier : Saveurs Lochoises, 33 Route de Vauzelles, 37600 Loches</li>
+                    </ul>
+                    <p><strong>Données collectées :</strong> Ce site utilise des cookies pour améliorer votre expérience de navigation. Aucune donnée personnelle n'est collectée sans votre consentement.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>6. Cookies</h3>
+                    <p>Ce site utilise des cookies pour améliorer votre expérience utilisateur. En naviguant sur ce site, vous acceptez l'utilisation de cookies conformément à notre politique de confidentialité.</p>
+                    <p>Vous pouvez paramétrer votre navigateur pour refuser les cookies.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>7. Responsabilité</h3>
+                    <p>Saveurs Lochoises s'efforce d'assurer l'exactitude et la mise à jour des informations diffusées sur ce site. Toutefois, nous ne pouvons garantir l'exactitude, la précision ou l'exhaustivité des informations mises à disposition.</p>
+                    <p>Saveurs Lochoises décline toute responsabilité en cas d'erreur ou d'omission dans ces informations.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>8. Crédits</h3>
+                    <p><strong>Conception et réalisation :</strong> Saveurs Lochoises</p>
+                    <p><strong>Photographies :</strong> © Saveurs Lochoises - Tous droits réservés</p>
+                </div>
+
+                <div class="legal-back">
+                    <a href="#accueil" class="btn btn-primary">Retour à l'accueil</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Saveurs Lochoises</h3>
+                <p>
+                    Votre magasin de producteurs locaux à Loches depuis 2014. Produits frais, circuit court et savoir-faire artisanal dans un rayon de 80 km.
+                </p>
+                <div class="social-links">
+                    <a href="#" class="social-icon" aria-label="Facebook">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Navigation</h4>
+                <ul class="footer-links">
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#a-propos">À Propos</a></li>
+                    <li><a href="#produits">Nos Produits</a></li>
+                    <li><a href="#histoire">Notre Histoire</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Informations</h4>
+                <ul class="footer-links">
+                    <li><a href="#avis">Avis</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#mentions-legales" id="legalLink">Mentions Légales</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <ul class="footer-links">
+                    <li>33 Rte de Vauzelles</li>
+                    <li>37600 Loches</li>
+                    <li>02 47 94 11 32</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Saveurs Lochoises. Magasin de producteurs locaux à Loches - SIRET 80231221500014</p>
+        </div>
+    </footer>
+
+    <script>
+        // Loader
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            setTimeout(() => {
+                loader.classList.add('fade-out');
+            }, 500);
+        });
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+        });
+
+        // Close menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuToggle.classList.remove('active');
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Back to Top Button
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Cookie Banner
+        const cookieBanner = document.getElementById('cookieBanner');
+        const acceptCookies = document.getElementById('acceptCookies');
+        const declineCookies = document.getElementById('declineCookies');
+
+        // Check if user has already made a choice
+        if (!localStorage.getItem('cookieConsent')) {
+            setTimeout(() => {
+                cookieBanner.classList.add('show');
+            }, 2000);
+        }
+
+        acceptCookies.addEventListener('click', () => {
+            localStorage.setItem('cookieConsent', 'accepted');
+            cookieBanner.classList.remove('show');
+        });
+
+        declineCookies.addEventListener('click', () => {
+            localStorage.setItem('cookieConsent', 'declined');
+            cookieBanner.classList.remove('show');
+        });
+
+        // Enhanced Scroll reveal animation with parallax
+        const reveals = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            const revealPoint = 100;
+
+            reveals.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                
+                if (elementTop < windowHeight - revealPoint) {
+                    element.classList.add('active');
+                }
+            });
+        };
+
+        // Parallax effect for hero shapes
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const shapes = document.querySelectorAll('.shape');
+            
+            shapes.forEach((shape, index) => {
+                const speed = 0.5 + (index * 0.1);
+                shape.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll(); // Initial check
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add active state to navigation based on scroll position
+        const sections = document.querySelectorAll('section[id]');
+        const navLinksArray = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinksArray.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Intersection Observer for better performance
+        if ('IntersectionObserver' in window) {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -100px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            reveals.forEach(reveal => observer.observe(reveal));
+        }
+
+        // Legal Mentions Toggle
+        const legalLink = document.getElementById('legalLink');
+        const legalSection = document.querySelector('.legal-mentions');
+        const mainSections = document.querySelectorAll('section:not(.legal-mentions)');
+
+        legalLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            
+            // Hide all main sections
+            mainSections.forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // Show legal mentions
+            legalSection.style.display = 'block';
+            
+            // Scroll to top
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Return to home from legal mentions
+        document.querySelectorAll('a[href="#accueil"]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                if (legalSection.style.display === 'block') {
+                    e.preventDefault();
+                    
+                    // Hide legal mentions
+                    legalSection.style.display = 'none';
+                    
+                    // Show all main sections
+                    mainSections.forEach(section => {
+                        section.style.display = 'block';
+                    });
+                    
+                    // Scroll to top
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
